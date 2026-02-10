@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    const users = [
+    { id: 1, name: "Anna", age: 22, city: "Moscow", isActive: true },
+    { id: 2, name: "Oleg", age: 17, city: "Kazan", isActive: false },
+    { id: 3, name: "Ivan", age: 30, city: "Moscow", isActive: true },
+    { id: 4, name: "Maria", age: 25, city: "Sochi", isActive: false }
+    ];
+
+    function getActiveUsers(users){
+        return users.filter(user => user.isActive)
+    }
+
+    console.log(getActiveUsers(users))
+
+    function getUserNames(users){
+        let usernames = users.map(user => user.name)
+        return usernames
+    }
+
+    console.log(getUserNames(users))
+
+    function findUserById(names, Id){
+        return users.filter(user => user.id == Id)
+    }
+
+    console.log(findUserById(users, 3))
+
+    function getUsersStatistics(users){
+        let totalC = users.length
+        ActiveUsers = getActiveUsers(users)
+        let ActiveC = ActiveUsers.length
+        let InActiveC = totalC - ActiveC
+        userStats = {total: totalC, active: ActiveC, Inactive: InActiveC}
+        return userStats
+    }
+
+    console.log(getUsersStatistics(users))
+
+    function getAverageAge(users){
+        let ages = users.map(user => user.age)
+        let agesamount = users.length
+        let totalage = 0
+        for(let i = 0; i < agesamount; i++){
+            totalage += ages[i];
+        }
+        let avgAge = totalage / agesamount
+        return avgAge
+    }
+
+    console.log(getAverageAge(users))
+
+    function groupUsersByCity(users){
+        const result = {}
+
+        for (const user of users){
+            const city = user.city
+            result[city] = result[city] || [];
+            result[city].push(user)
+        }
+
+        return result
+    }
+
+console.log(groupUsersByCity(users))
+
+    </script>
+</body>
+</html>
